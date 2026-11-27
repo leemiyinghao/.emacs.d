@@ -16,7 +16,7 @@
 		(make-llm-openai-compatible
 		 :url "https://openrouter.ai/api/v1/"
 		 :key (getenv "OPENROUTER_API_KEY")
-		 :chat-model "google/gemini-3.5-flash"
+		 :chat-model "openai/gpt-6-luna"
 		 :embedding-model "google/gemini-3.5-flash"))
   :custom
   (llm-warn-on-nonfree nil))

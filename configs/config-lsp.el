@@ -16,6 +16,11 @@
   :ensure t
   :preface
 
+  (defun my/lsp-same-remote-p (original path-a path-b)
+    "Keep workspace lookups within the same TRAMP connection."
+    (and (equal (file-remote-p path-a) (file-remote-p path-b))
+         (funcall original path-a path-b)))
+
   (defun my/lsp-remote-server-present-p (original command)
     "Check absolute server executables on the host running COMMAND."
     (let ((remote (file-remote-p default-directory))
@@ -64,6 +69,7 @@
 		orig-result)))
 
   :init
+  (advice-add 'lsp--files-same-host :around #'my/lsp-same-remote-p)
   (advice-add 'lsp-server-present? :around #'my/lsp-remote-server-present-p)
   (advice-add 'lsp-package-path :around #'my/lsp-remote-package-path)
   ;; Initiate https://github.com/blahgeek/emacs-lsp-booster for performance

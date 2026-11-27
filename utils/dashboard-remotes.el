@@ -3,6 +3,12 @@
 (require 'dashboard-widgets)
 (require 'tramp)
 
+(defun my/dashboard-shorten-path (original path type)
+  "Display remote PATH without contacting its host."
+  (if (file-remote-p path)
+      path
+    (funcall original path type)))
+
 (defun my/dashboard-known-remotes (&optional file)
   "Return sorted SSH aliases from FILE or ~/.ssh/config as (NAME . TRAMP-PATH)."
   (let ((file (or file (expand-file-name "~/.ssh/config"))) remotes)

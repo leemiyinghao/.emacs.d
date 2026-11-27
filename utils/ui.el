@@ -34,6 +34,7 @@
          (find-file . my/remember-current-project))
   :config
   (require 'dashboard-remotes)
+  (advice-add 'dashboard-shorten-path :around #'my/dashboard-shorten-path)
   (add-to-list 'dashboard-item-generators '(remotes . my/dashboard-insert-remotes))
   (add-to-list 'dashboard-item-shortcuts '(remotes . "h"))
   (setq dashboard-startup-banner 'logo)
